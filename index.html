@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tugas digitalisasi manajemen pelayanan publik</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Responsive */
+@media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } .hero h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ====================================================
+     HOME
+     ==================================================== -->
+<div class="page active" id="page-home">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" onclick="goHome()">
+        <div class="logo-icon"><i class="fas fa-city"></i></div>
+        Pelayanan Malang
+      </a>
+      <ul class="nav-links">
+        <li><a href="#layanan-section">Pelayanan</a></li>
+        <li><a href="#kontak-section">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Digitalisasi Pelayanan Publik</h1>
+      <h2>Kota Malang</h2>
+      <p>"Satu Klik Untuk Semua"</p>
+      <div class="hero-btns">
+        <a href="#layanan-section" class="btn btn-solid">Pelayanan</a>
+        <a href="#kontak-section" class="btn btn-outline">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="layanan-section" id="layanan-section">
+    <div class="section-heading"><h2>Layanan Publik</h2></div>
+    <div class="cards-grid">
+
+      <!-- CARD: KEPENDUDUKAN
+           Ganti gambar: hapus div.card-img-placeholder, ganti dengan
+           <img class="card-img" src="assets/kependudukan.jpg" alt="Kependudukan"> -->
+      <div class="service-card" onclick="goPage('page-kependudukan')">
+        <div class="card-img-placeholder">
+          <i class="fas fa-id-card"></i>
+          <small></small>
+        </div>
+        <div class="card-footer">
+          <h3>Kependudukan</h3>
+          <p>KTP, KK, Akte Kelahiran, Akte Kematian</p>
+          <span class="card-arrow">Lihat Layanan <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- CARD: KESEHATAN -->
+      <div class="service-card" onclick="goPage('page-kesehatan')">
+        <div class="card-img-placeholder">
+          <i class="fas fa-heartbeat"></i>
+          <small></small>
+        </div>
+        <div class="card-footer">
+          <h3>Kesehatan</h3>
+          <p>informasi faskes, konsultasi online, bpjs dan administrasi, layanan darurat, pendaftaran dan atrean online, pengaduan dan penilaian layanan, rekam medis</p>
+          <span class="card-arrow">Lihat Layanan <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- CARD: PENDIDIKAN -->
+      <div class="service-card" onclick="goPage('page-pendidikan')">
+        <div class="card-img-placeholder">
+          <i class="fas fa-school"></i>
+          <small></small>
+        </div>
+        <div class="card-footer">
+          <h3>Pendidikan</h3>
+          <p>PPDB, SIAKAD, Beasiswa, edukasi pelayanan BK, konsultasi, layanan pendidikan akademik, pembayaran perpustakaan</p>
+          <span class="card-arrow">Lihat Layanan <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- CARD: PENGADUAN -->
+      <div class="service-card" onclick="goPage('page-pengaduan')">
+        <div class="card-img-placeholder">
+          <i class="fas fa-bullhorn"></i>
+          <small></small>
+        </div>
+        <div class="card-footer">
+          <h3>Pengaduan</h3>
+          <p>SPAN Lapor Masyarakat</p>
+          <span class="card-arrow">Lihat Layanan <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- CARD: PERPUSTAKAAN -->
+      <div class="service-card" onclick="goPage('page-perpustakaan')">
+        <div class="card-img-placeholder">
+          <i class="fas fa-book"></i>
+          <small></small>
+        </div>
+        <div class="card-footer">
+          <h3>Perpustakaan</h3>
+          <p>e-Book; Peminjaman, pendaftaran anggota, perpus keliling, pojok baca, tata tertib</p>
+          <span class="card-arrow">Lihat Layanan <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="kontak-section">
+    <div class="contact-section">
+      <div class="contact-inner">
+        <h2>Hubungi Kami</h2>
+        <a href="https://www.instagram.com/lthfibmasnjya.__/?hl=en">
+          <div class="contact-item"><i class="fas fa-envelope"></i> luthfibima20@gmail.com</div>
+        </a>
+        <div class="contact-item"><i class="fas fa-phone"></i> 082256748557</div>
+      </div>
+    </div>
+  </div>
+  <footer><p>© 2026 Digitalisasi Pelayanan Publik Kota Malang</p></footer>
+</div>
+
+
+<!-- ====================================================
+     PAGE: KEPENDUDUKAN
+     Sub: KTP | Kartu Keluarga | Akte Kelahiran | Akte Kematian
+     Tiap sub: tab Persyaratan + Alur
+     ==================================================== -->
+<div class="page" id="page-kependudukan">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" onclick="goHome()"><div class="logo-icon"><i class="fas fa-city"></i></div>Pelayanan Malang</a>
+      <ul class="nav-links"><li><a onclick="goHome()">Beranda</a></li></ul>
+    </div>
+  </nav>
+  <div class="back-bar"><button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</button></div>
+  <div class="inner-hero">
+    <h1><i class="fas fa-id-card" style="margin-right:10px;"></i>Kependudukan</h1>
+    <p>Pilih jenis layanan di bawah ini</p>
+  </div>
+  <div class="inner-content inner-page">
+
+    <!-- SUB ITEMS -->
+    <div class="sub-grid">
+      <div class="sub-card" id="sub-ktp" onclick="showSub('kependudukan','ktp')">
+        <i class="fas fa-id-card"></i><h3>KTP</h3>
+      </div>
+      <div class="sub-card" id="sub-kk" onclick="showSub('kependudukan','kk')">
+        <i class="fas fa-users"></i><h3>Kartu Keluarga</h3>
+      </div>
+      <div class="sub-card" id="sub-akte-lahir" onclick="showSub('kependudukan','akte-lahir')">
+        <i class="fas fa-baby"></i><h3>Akte Kelahiran</h3>
+      </div>
+      <div class="sub-card" id="sub-akte-mati" onclick="showSub('kependudukan','akte-mati')">
+        <i class="fas fa-scroll"></i><h3>Akte Kematian</h3>
+      </div>
+    </div>
+
+    <!-- ===== DETAIL: KTP ===== -->
+    <div class="detail-area" id="detail-kependudukan-ktp">
+      <div class="tabs">
+        <button class="tab-btn active" id="tbtn-ktp-syarat" onclick="switchTab('ktp','syarat')"><i class="fas fa-clipboard-list"></i> Persyaratan</button>
+        <button class="tab-btn" id="tbtn-ktp-alur" onclick="switchTab('ktp','alur')"><i class="fas fa-route"></i> Alur</button>
+            <button class="tab-btn" id="tbtn-ktp-biaya" onclick="switchTab('ktp','biaya')">
+      <i class="fas fa-wallet"></i> Biaya
+    </button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane active" id="tpane-ktp-syarat">
+          <!-- ============================================================
+               GANTI GAMBAR POSTER PERSYARATAN KTP
+               Hapus div.poster-placeholder, ganti dengan:
+               <img class="poster-img" src="assets/poster-ktp-syarat.jpg"
+                    alt="Persyaratan KTP" onclick="openLightbox(this)">
+               ============================================================ -->
+          <img class="poster-img" src="assets/persyaratan ktp.png"alt="Persyaratan KTP" onclick="openLightbox(this)">
+        </div>
+        <div class="tab-pane" id="tpane-ktp-alur">
+          <!-- ============================================================
+               GANTI GAMBAR POSTER ALUR KTP
+               <img class="poster-img" src="assets/poster-ktp-alur.jpg"
+                    alt="Alur KTP" onclick="openLightbox(this)">
+               ============================================================ -->
+          <img class="poster-img" src="assets/alur ktp.png"alt="Alur KTP" onclick="openLightbox(this)">
+        </div>
+        <div class="tab-pane" id="tpane-ktp-biaya">
+          <p style="font-size:0.9rem; color:#1a2e2b;">
+            Layanan KTP <strong>tidak dipungut biaya (GRATIS)</strong> 
+            sesuai UU No. 24 Tahun 2013.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DETAIL: KK ===== -->
+    <div class="detail-area" id="detail-kependudukan-kk">
+      <div class="tabs">
+        <button class="tab-btn active" id="tbtn-kk-syarat" onclick="switchTab('kk','syarat')"><i class="fas fa-clipboard-list"></i> Persyaratan</button>
+        <button class="tab-btn" id="tbtn-kk-alur" onclick="switchTab('kk','alur')"><i class="fas fa-route"></i> Alur</button>
+        <button class="tab-btn" id="tbtn-kk-biaya" onclick="switchTab('kk','biaya')"><i class="fas fa-wallet"></i> Biaya
+  </button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane active" id="tpane-kk-syarat">
+          <img class="poster-img" src="assets/persyaratan pembuatan kk.png"alt="Persyaratan KK" onclick="openLightbox(this)">
+        </div>
+        <div class="tab-pane" id="tpane-kk-alur">
+          <img class="poster-img" src="assets/ALUR PEMBUATAN KK.png"alt="alur kk" onclick="openLightbox(this)">
+        </div>
+        <div class="tab-pane" id="tpane-kk-biaya">
+        <p style="font-size:0.9rem; color:#1a2e2b;">
+        <strong>GRATIS!</strong> Sesuai Pasal 79A Undang-Undang No. 24 Tahun 2013, pembuatan Kartu Keluarga <strong>tidak dipungut biaya alias gratis.</strong>
+        </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DETAIL: AKTE KELAHIRAN ===== -->
+    <div class="detail-area" id="detail-kependudukan-akte-lahir">
+      <div class="tabs">
+        <button class="tab-btn active" id="tbtn-akte-lahir-syarat" onclick="switchTab('akte-lahir','syarat')"><i class="fas fa-clipboard-list"></i> Persyaratan</button>
+        <button class="tab-btn" id="tbtn-akte-lahir-alur" onclick="switchTab('akte-lahir','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane active" id="tpane-akte-lahir-syarat">
+          <img class="poster-img" src="assets/PERSYARATAN PEMBUATAN AKTA KELAHIRAN.png"alt="Persyaratan akte kelahiran" onclick="openLightbox(this)">
+        </div>
+        <div class="tab-pane" id="tpane-akte-lahir-alur">
+          <img class="poster-img" src="assets/ALUR PEMBUATAN AKTE KELAHIRAN.png"alt="alur akte kelahiran" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DETAIL: AKTE KEMATIAN ===== -->
+    <div class="detail-area" id="detail-kependudukan-akte-mati">
+      <div class="tabs">
+        <button class="tab-btn active" id="tbtn-akte-mati-syarat" onclick="switchTab('akte-mati','syarat')"><i class="fas fa-clipboard-list"></i> Persyaratan</button>
+        <button class="tab-btn" id="tbtn-akte-mati-alur" onclick="switchTab('akte-mati','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane active" id="tpane-akte-mati-syarat">
+          <img class="poster-img" src="assets/PERSYARATAN PEMBUATAN AKTE KEMATIAN.png"alt="Persyaratan akte kematian" onclick="openLightbox(this)">
+        </div>
+        <div class="tab-pane active" id="tpane-akte-mati-alur">
+          <img class="poster-img" src="assets/ALUR PEMBUATAN AKTE KEMATIAN.png"alt="alur akte kematian" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <footer><p>© 2026 Digitalisasi Pelayanan Publik Kota Malang</p></footer>
+</div>
+
+
+<!-- ====================================================
+     PAGE: KESEHATAN
+     Sub:  | BPJS dll
+     ==================================================== -->
+<div class="page" id="page-kesehatan">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" onclick="goHome()"><div class="logo-icon"><i class="fas fa-city"></i></div>Pelayanan Malang</a>
+      <ul class="nav-links"><li><a onclick="goHome()">Beranda</a></li></ul>
+    </div>
+  </nav>
+  <div class="back-bar"><button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</button></div>
+  <div class="inner-hero">
+    <h1><i class="fas fa-heartbeat" style="margin-right:10px;"></i>Kesehatan</h1>
+    <p>Pilih jenis layanan di bawah ini</p>
+  </div>
+  <div class="inner-content inner-page">
+
+    <div class="sub-grid">
+      <div class="sub-card" id="sub-faskes" onclick="showSub('kesehatan','faskes')">
+        <i class="fas fa-hospital"></i><h3>Informasi Faskes</h3>
+      </div>
+      <div class="sub-card" id="sub-konsultasi" onclick="showSub('kesehatan','konsultasi')">
+        <i class="fas fa-laptop-medical"></i><h3>Konsultasi Online</h3>
+      </div>
+      <div class="sub-card" id="sub-layanan-bpjs" onclick="showSub('kesehatan','layanan-bpjs')">
+        <i class="fas fa-file-medical"></i><h3>Layanan BPJS & Administrasi</h3>
+      </div>
+      <div class="sub-card" id="sub-darurat" onclick="showSub('kesehatan','darurat')">
+        <i class="fas fa-ambulance"></i><h3>Layanan Darurat</h3>
+      </div>
+      <div class="sub-card" id="sub-antrian" onclick="showSub('kesehatan','antrian')">
+        <i class="fas fa-calendar-check"></i><h3>Pendaftaran & Antrian Online</h3>
+      </div>
+      <div class="sub-card" id="sub-pengaduan-kes" onclick="showSub('kesehatan','pengaduan-kes')">
+        <i class="fas fa-star"></i><h3>Pengaduan & Penilaian Layanan</h3>
+      </div>
+      <div class="sub-card" id="sub-rekam-medis" onclick="showSub('kesehatan','rekam-medis')">
+        <i class="fas fa-notes-medical"></i><h3>Rekam Medis</h3>
+      </div>
+    </div>
+     
+        <!-- DETAIL: INFORMASI FASKES -->
+        <div class="detail-area" id="detail-kesehatan-faskes">
+          <div class="tabs">
+            <button class="tab-btn" id="tbtn-faskes-alur" onclick="switchTab('faskes','alur')"><i class="fas fa-route"></i> informasi</button>
+          </div>
+          <div class="tab-body">
+            <div class="tab-pane" id="tpane-faskes-alur">
+              <img class="poster-img" src="assets/INFORMASI FASKES.png"alt="informasi faskes" onclick="openLightbox(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL: KONSULTASI ONLINE -->
+        <div class="detail-area" id="detail-kesehatan-konsultasi">
+          <div class="tabs">
+            <button class="tab-btn" id="tbtn-konsultasi-alur" onclick="switchTab('konsultasi','alur')"><i class="fas fa-route"></i> Alur</button>
+          </div>
+          <div class="tab-body">
+            <div class="tab-pane" id="tpane-konsultasi-alur">
+              <img class="poster-img" src="assets/ALUR KONSULTASI ONLINE.png"alt="alur konsultasi" onclick="openLightbox(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL: LAYANAN BPJS & ADMINISTRASI -->
+        <div class="detail-area" id="detail-kesehatan-layanan-bpjs">
+          <div class="tabs">
+            <button class="tab-btn" id="tbtn-layanan-bpjs-alur" onclick="switchTab('layanan-bpjs','alur')"><i class="fas fa-route"></i> Alur</button>
+          </div>
+          <div class="tab-body">
+            <div class="tab-pane" id="tpane-layanan-bpjs-alur">
+              <img class="poster-img" src="assets/ALUR LAYANAN BPJS & ADMINISTRASI.png"alt="layanan bpjs" onclick="openLightbox(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL: LAYANAN DARURAT -->
+        <div class="detail-area" id="detail-kesehatan-darurat">
+          <div class="tabs">
+            <button class="tab-btn" id="tbtn-darurat-alur" onclick="switchTab('darurat','alur')"><i class="fas fa-route"></i> Alur</button>
+          </div>
+          <div class="tab-body">
+            <div class="tab-pane" id="tpane-darurat-alur">
+              <img class="poster-img" src="assets/ALUR LAYANAN DARURAT.png"alt="layanan darurat" onclick="openLightbox(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL: PENDAFTARAN & ANTRIAN ONLINE -->
+        <div class="detail-area" id="detail-kesehatan-antrian">
+          <div class="tabs">
+            <button class="tab-btn" id="tbtn-antrian-alur" onclick="switchTab('antrian','alur')"><i class="fas fa-route"></i> Alur</button>
+          </div>
+          <div class="tab-body">
+            <div class="tab-pane" id="tpane-antrian-alur">
+              <img class="poster-img" src="assets/ALUR PENDAFTARAN & ANTRIAN ONLINE.png"alt="pendaftaran & antrean online" onclick="openLightbox(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL: PENGADUAN & PENILAIAN LAYANAN -->
+        <div class="detail-area" id="detail-kesehatan-pengaduan-kes">
+          <div class="tabs">
+            <button class="tab-btn" id="tbtn-pengaduan-kes-alur" onclick="switchTab('pengaduan-kes','alur')"><i class="fas fa-route"></i> Alur</button>
+          </div>
+          <div class="tab-body">
+            <div class="tab-pane" id="tpane-pengaduan-kes-alur">
+              <img class="poster-img" src="assets/ALUR PENGADUAN & PENILAIAN LAYANAN.png"alt="pengaduan & penilaian" onclick="openLightbox(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL: REKAM MEDIS -->
+        <div class="detail-area" id="detail-kesehatan-rekam-medis">
+          <div class="tabs">
+            <button class="tab-btn" id="tbtn-rekam-medis-alur" onclick="switchTab('rekam-medis','alur')"><i class="fas fa-route"></i> Alur</button>
+          </div>
+          <div class="tab-body">
+            <div class="tab-pane" id="tpane-rekam-medis-alur">
+              <img class="poster-img" src="assets/ALUR REKAMAN MEDIS.png"alt="rekam medis" onclick="openLightbox(this)">
+            </div>
+          </div>
+        </div>        
+    </div>
+
+  </div>
+  <footer><p>© 2026 Digitalisasi Pelayanan Publik Kota Malang</p></footer>
+</div>
+
+
+<!-- ====================================================
+     PAGE: PENDIDIKAN
+     Sub: PPDB | SIAKAD | Beasiswa
+     ==================================================== -->
+<div class="page" id="page-pendidikan">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" onclick="goHome()"><div class="logo-icon"><i class="fas fa-city"></i></div>Pelayanan Malang</a>
+      <ul class="nav-links"><li><a onclick="goHome()">Beranda</a></li></ul>
+    </div>
+  </nav>
+  <div class="back-bar"><button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</button></div>
+  <div class="inner-hero">
+    <h1><i class="fas fa-school" style="margin-right:10px;"></i>Pendidikan</h1>
+    <p>Pilih jenis layanan di bawah ini</p>
+  </div>
+  <div class="inner-content inner-page">
+
+    <div class="sub-grid">
+      <div class="sub-card" id="sub-ppdb" onclick="showSub('pendidikan','ppdb')">
+        <i class="fas fa-user-graduate"></i><h3>PPDB</h3>
+      </div>
+      <div class="sub-card" id="sub-siakad" onclick="showSub('pendidikan','siakad')">
+        <i class="fas fa-university"></i><h3>SIAKAD</h3>
+      </div>
+      <div class="sub-card" id="sub-beasiswa" onclick="showSub('pendidikan','beasiswa')">
+        <i class="fas fa-award"></i><h3>Beasiswa</h3>
+      </div>
+      <div class="sub-card" id="sub-bk" onclick="showSub('pendidikan','bk')">
+        <i class="fas fa-comments"></i><h3>Edukasi Bimbingan Konseling</h3>
+      </div>
+      <div class="sub-card" id="sub-konsultasi-pend" onclick="showSub('pendidikan','konsultasi-pend')">
+        <i class="fas fa-chalkboard-teacher"></i><h3>Konsultasi</h3>
+      </div>
+      <div class="sub-card" id="sub-akademik" onclick="showSub('pendidikan','akademik')">
+        <i class="fas fa-graduation-cap"></i><h3>Layanan Pendidikan Akademik</h3>
+      </div>
+      <div class="sub-card" id="sub-bayar-perpus" onclick="showSub('pendidikan','bayar-perpus')">
+        <i class="fas fa-money-bill-wave"></i><h3>Pembayaran Perpustakaan</h3>
+      </div>
+    </div>
+
+    <!-- DETAIL: PPDB -->
+    <div class="detail-area" id="detail-pendidikan-ppdb">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-ppdb-alur" onclick="switchTab('ppdb','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-ppdb-alur">
+          <img class="poster-img" src="assets/ALUR  PPDB.png"alt="alur ppdb" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL: SIAKAD -->
+    <div class="detail-area" id="detail-pendidikan-siakad">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-siakad-alur" onclick="switchTab('siakad','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-siakad-alur">
+         <img class="poster-img" src="assets/alur siakad.png"alt="alur siakad" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL: BEASISWA -->
+    <div class="detail-area" id="detail-pendidikan-beasiswa">
+      <div class="tabs">
+        <button class="tab-btn active" id="tbtn-beasiswa-syarat" onclick="switchTab('beasiswa','syarat')"><i class="fas fa-clipboard-list"></i> Persyaratan</button>
+        <button class="tab-btn" id="tbtn-beasiswa-alur" onclick="switchTab('beasiswa','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane active" id="tpane-beasiswa-syarat">
+          <img class="poster-img" src="assets/persyaratan beasiswa.png"alt="Persyaratan beasiswa" onclick="openLightbox(this)">
+        </div>
+        <div class="tab-pane" id="tpane-beasiswa-alur">
+          <img class="poster-img" src="assets/alur beasiswa.png"alt="alur beasiswa" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL: BIMBINGAN KONSELING -->
+    <div class="detail-area" id="detail-pendidikan-bk">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-bk-alur" onclick="switchTab('bk','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-bk-alur">
+          <img class="poster-img" src="assets/alur Edukasi pelayanan bimbingan konseling.png"alt="alur edukasi pelayanan bimbingan konseling" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL: KONSULTASI PENDIDIKAN -->
+    <div class="detail-area" id="detail-pendidikan-konsultasi-pend">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-konsultasi-pend-alur" onclick="switchTab('konsultasi-pend','alur')"><i class="fas fa-route"></i> informasi</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-konsultasi-pend-alur">
+          <img class="poster-img" src="assets/informasi konsultasi.png .png"alt="informasi konsultasi" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL: LAYANAN PENDIDIKAN AKADEMIK -->
+    <div class="detail-area" id="detail-pendidikan-akademik">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-akademik-alur" onclick="switchTab('akademik','alur')"><i class="fas fa-route"></i> informasi</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-akademik-alur">
+          <img class="poster-img" src="assets/informasi layanan pendidikan akademik.png"alt="informasi layanan pendidikan" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL: PEMBAYARAN PERPUSTAKAAN -->
+    <div class="detail-area" id="detail-pendidikan-bayar-perpus">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-bayar-perpus-alur" onclick="switchTab('bayar-perpus','alur')"><i class="fas fa-route"></i> informasi</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-bayar-perpus-alur">
+          <img class="poster-img" src="assets/informasi pembayaran perpustakaan.png.jpg.jpeg"alt="informasi pembayaran perpustakaan" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <footer><p>© 2026 Digitalisasi Pelayanan Publik Kota Malang</p></footer>
+</div>
+
+
+<!-- ====================================================
+     PAGE: PENGADUAN
+     Sub: SPAN Lapor
+     ==================================================== -->
+<div class="page" id="page-pengaduan">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" onclick="goHome()"><div class="logo-icon"><i class="fas fa-city"></i></div>Pelayanan Malang</a>
+      <ul class="nav-links"><li><a onclick="goHome()">Beranda</a></li></ul>
+    </div>
+  </nav>
+  <div class="back-bar"><button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</button></div>
+  <div class="inner-hero">
+    <h1><i class="fas fa-bullhorn" style="margin-right:10px;"></i>Pengaduan Masyarakat</h1>
+    <p>Pilih jenis layanan di bawah ini</p>
+  </div>
+  <div class="inner-content inner-page">
+
+    <div class="sub-grid">
+      <div class="sub-card" id="sub-span" onclick="showSub('pengaduan','span')">
+        <i class="fas fa-paper-plane"></i><h3>SPAN Lapor</h3>
+      </div>
+    </div>
+
+    <!-- DETAIL: SPAN LAPOR -->
+    <div class="detail-area" id="detail-pengaduan-span">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-span-alur" onclick="switchTab('span','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-span-alur">
+         <img class="poster-img" src="assets/alur span.png"alt="alur span" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <footer><p>© 2026 Digitalisasi Pelayanan Publik Kota Malang</p></footer>
+</div>
+
+
+<!-- ====================================================
+     PAGE: PERPUSTAKAAN
+     Sub: Peminjaman Buku Digital | Akses e-Book
+     ==================================================== -->
+<div class="page" id="page-perpustakaan">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" onclick="goHome()"><div class="logo-icon"><i class="fas fa-city"></i></div>Pelayanan Malang</a>
+      <ul class="nav-links"><li><a onclick="goHome()">Beranda</a></li></ul>
+    </div>
+  </nav>
+  <div class="back-bar"><button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</button></div>
+  <div class="inner-hero">
+    <h1><i class="fas fa-book" style="margin-right:10px;"></i>Perpustakaan Digital</h1>
+    <p>Pilih jenis layanan di bawah ini</p>
+  </div>
+  <div class="inner-content inner-page">
+
+    <div class="sub-grid">
+      <div class="sub-card" id="sub-pinjam" onclick="showSub('perpustakaan','pinjam')">
+        <i class="fas fa-book-reader"></i><h3>Peminjaman Buku Digital</h3>
+      </div>
+      <div class="sub-card" id="sub-ebook" onclick="showSub('perpustakaan','ebook')">
+        <i class="fas fa-tablet-alt"></i><h3>Akses e-Book</h3>
+      </div>
+      <div class="sub-card" id="sub-daftar" onclick="showSub('perpustakaan','daftar')">
+        <i class="fas fa-user-plus"></i><h3>Pendaftaran Anggota</h3>
+      </div>
+      <div class="sub-card" id="sub-keliling" onclick="showSub('perpustakaan','keliling')">
+        <i class="fas fa-bus"></i><h3>Perpustakaan Keliling</h3>
+      </div>
+      <div class="sub-card" id="sub-pojok" onclick="showSub('perpustakaan','pojok')">
+        <i class="fas fa-book-open"></i><h3>Pojok Baca</h3>
+      </div>
+      <div class="sub-card" id="sub-tatatertib" onclick="showSub('perpustakaan','tatatertib')">
+        <i class="fas fa-gavel"></i><h3>Tata Tertib</h3>
+      </div>
+    </div>
+
+    <!-- DETAIL: PEMINJAMAN -->
+    <div class="detail-area" id="detail-perpustakaan-pinjam">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-pinjam-alur" onclick="switchTab('pinjam','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-pinjam-alur">
+          <img class="poster-img" src="assets/Alur Peminjaman Digital.png"alt="alur peminjaman digital" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL: E-BOOK -->
+    <div class="detail-area" id="detail-perpustakaan-ebook">
+      <div class="tabs">
+        <button class="tab-btn" id="tbtn-ebook-alur" onclick="switchTab('ebook','alur')"><i class="fas fa-route"></i> Alur</button>
+      </div>
+      <div class="tab-body">
+        <div class="tab-pane" id="tpane-ebook-alur">
+          <img class="poster-img" src="assets/Alur E-Book.png"alt="alur E-Book" onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+<!-- DETAIL: PENDAFTARAN ANGGOTA -->
+<div class="detail-area" id="detail-perpustakaan-daftar">
+  <div class="tabs">
+    <button class="tab-btn active" id="tbtn-daftar-anggota lama" onclick="switchTab('daftar','anggota lama')">
+      <i class="fas fa-clipboard-list"></i> anggota lama
+    </button>
+    <button class="tab-btn" id="tbtn-daftar-anggota baru" onclick="switchTab('daftar','anggota baru')">
+      <i class="fas fa-route"></i> anggota baru
+    </button>
+  </div>
+  <div class="tab-body">
+    <div class="tab-pane active" id="tpane-daftar-anggota lama">
+      <img class="poster-img" src="assets/anggota lama.png"alt="anggota lama" onclick="openLightbox(this)">
+    </div>
+    <div class="tab-pane" id="tpane-daftar-anggota baru">
+      <img class="poster-img" src="assets/anggota baru.png"alt="anggota baru" onclick="openLightbox(this)">
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL: PERPUSTAKAAN KELILING -->
+<div class="detail-area" id="detail-perpustakaan-keliling">
+  <div class="tabs">
+    <button class="tab-btn" id="tbtn-keliling-alur" onclick="switchTab('keliling','alur')">
+      <i class="fas fa-route"></i> Alur
+    </button>
+  </div>
+  <div class="tab-body">
+    <div class="tab-pane" id="tpane-keliling-alur">
+      <img class="poster-img" src="assets/alur perpus keliling.png"alt="perpus keliling" onclick="openLightbox(this)">
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL: POJOK BACA -->
+<div class="detail-area" id="detail-perpustakaan-pojok">
+  <div class="tabs">
+    <button class="tab-btn active" id="tbtn-pojok-lokasi" onclick="switchTab('pojok','lokasi')">
+      <i class="fas fa-clipboard-list"></i> lokasi
+    </button>
+  </div>
+  <div class="tab-body">
+    <div class="tab-pane active" id="tpane-pojok-lokasi">
+      <img class="poster-img" src="assets/lokasi pojok baca.png"alt="lokasi pojok baca" onclick="openLightbox(this)">
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL: TATA TERTIB -->
+<div class="detail-area" id="detail-perpustakaan-tatatertib">
+  <div class="tabs">
+    <button class="tab-btn active" id="tbtn-tatatertib-info" onclick="switchTab('tatatertib','info')">
+      <i class="fas fa-gavel"></i> Tata Tertib
+    </button>
+  </div>
+  <div class="tab-body">
+    <div class="tab-pane active" id="tpane-tatatertib-info">
+      <img class="poster-img" src="assets/Tata Tertib.png"alt="tata tertib" onclick="openLightbox(this)">
+    </div>
+  </div>
+</div>
+  </div>
+  <footer><p>© 2026 Digitalisasi Pelayanan Publik Kota Malang</p></footer>
+</div>
+
+<script src="js/kalkulator.js"></script>
+
+</body>
+</html>
